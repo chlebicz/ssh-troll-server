@@ -1,0 +1,13 @@
+services:
+  troll-ssh:
+    build: .
+    image: troll-ssh
+    container_name: troll-server
+    ports:
+      - "${HOST:-0.0.0.0}:${PORT:-22}:22"
+    volumes:
+      - troll-data:/data
+    restart: unless-stopped
+
+volumes:
+  troll-data:

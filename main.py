@@ -125,9 +125,10 @@ async def start_server(host, port, key_filename):
 async def main():
   host = os.environ.get('HOST', '0.0.0.0')
   port = os.environ.get('PORT', '22')
+  key_filename = os.environ.get('SSH_KEY_PATH', '/data/private.key')
 
   try:
-    await start_server(host, port, key_filename = 'private.key')
+    await start_server(host, port, key_filename)
   except PermissionError:
     print('needs to be run with sudo', file=sys.stderr)
     exit(69)
